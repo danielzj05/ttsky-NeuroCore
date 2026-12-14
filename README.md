@@ -1,6 +1,10 @@
 # NeuroCore Field Sensor
 
-NeuroCore is an event-driven digital signal-processing core for Tiny Tapeout. On a `wake` event, it processes sampled input through an 8-tap FIR filter, a three-level Haar wavelet transform, and per-band magnitude and power calculations. It compares the dominant band with an externally supplied target index, emits a 3-bit command, and serializes that command over a Manchester-coded load-shift-keying (LSK) output.
+**1st Place — ASIC category, IEEE UofT IC Hackathon**
+
+NeuroCore is an event-driven digital signal-processing and control core developed for an external TMS system. On a `wake` event, it processes ADC samples through an 8-tap FIR filter, a three-level Haar wavelet transform, and per-band magnitude and power calculations. It compares the dominant band with an externally supplied target index, emits a 3-bit adjustment command, and serializes that command over a Manchester-coded load-shift-keying (LSK) output.
+
+Team: Christoph Kassir, Daniel Zheng, Bingzhi Liu, and Michael Lander.
 
 This repository contains the digital RTL only. The sensor, analog front end, ADC, threshold comparator, and external circuitry that acts on the LSK signal are not implemented here.
 
