@@ -8,7 +8,7 @@ Team: Christoph Kassir, Daniel Zheng, Bingzhi Liu, and Michael Lander.
 
 This repository contains the digital RTL only. The sensor, analog front end, ADC, threshold comparator, and external circuitry that acts on the LSK signal are not implemented here.
 
-See [docs/info.md](docs/info.md) for the architecture, pin map, external interface, and test instructions. Project metadata and RTL sources are in [info.yaml](info.yaml) and [src/](src).
+See the [technical report](docs/report.md) for the hackathon results, architecture, verification, and implementation notes. The [project information](docs/info.md) includes the pin map and interface timing. Project metadata and RTL sources are in [info.yaml](info.yaml) and [src/](src).
 
 ## Implementation readout
 

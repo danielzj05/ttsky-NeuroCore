@@ -1,5 +1,8 @@
 # NeuroCore Field Sensor
 
+See the [technical report](report.md) for hackathon results, architecture,
+verification details, and implementation metrics.
+
 NeuroCore is an event-driven digital signal-processing core. An external
 comparator supplies a `wake` pulse; the core then processes its stored ADC
 samples and produces a frequency-adjustment command.
