@@ -1,42 +1,20 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# NeuroCore Field Sensor
 
-# Tiny Tapeout Verilog Project Template
+NeuroCore is an event-driven digital signal-processing core for Tiny Tapeout. On a `wake` event, it processes sampled input through an 8-tap FIR filter, a three-level Haar wavelet transform, and per-band magnitude and power calculations. It compares the dominant band with an externally supplied target index, emits a 3-bit command, and serializes that command over a Manchester-coded load-shift-keying (LSK) output.
 
-- [Read the documentation for project](docs/info.md)
+This repository contains the digital RTL only. The sensor, analog front end, ADC, threshold comparator, and external circuitry that acts on the LSK signal are not implemented here.
 
-## What is Tiny Tapeout?
+See [docs/info.md](docs/info.md) for the architecture, pin map, external interface, and test instructions. Project metadata and RTL sources are in [info.yaml](info.yaml) and [src/](src).
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+## Implementation readout
 
-To learn more and get started, visit https://tinytapeout.com.
+The supplied final GDS run reports a die area of 114,858 µm² (0.114858 mm²), 0 macros, and estimated post-route digital-core power of 18.696 mW under the flow's default switching activity. These are flow-reported implementation metrics, not measurements of a complete sensor system or claims about its power autonomy.
 
-## Set up your Verilog project
+## Run the RTL tests
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+From the repository root:
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
-
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+```sh
+cd test
+make -B
+```
